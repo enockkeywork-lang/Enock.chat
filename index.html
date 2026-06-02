@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="rn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENOCK QUANTUM ENGINE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="quantum-app-wrapper">
+
+        <div id="layer-auth" class="auth-window active">
+            <div class="auth-matrix-card">
+                <div class="quantum-pulse-logo"><i class="fa-solid fa-user-shield"></i></div>
+                <h2>Secure Activation Gate</h2>
+                <p class="auth-info-text">Enter your mobile terminal details to synchronize with the secure mesh network.</p>
+                
+                <div class="input-glow-wrapper">
+                    <select id="gate-country-node">
+                        <option value="+257" selected>Burundi (+257)</option>
+                        <option value="+250">Rwanda (+250)</option>
+                        <option value="+243">RDC (+243)</option>
+                        <option value="+1">United States (+1)</option>
+                    </select>
+                </div>
+
+                <div class="input-glow-wrapper">
+                    <input type="tel" id="gate-phone-node" placeholder="Terminal Number">
+                </div>
+
+                <div id="gate-otp-node" class="hidden-element">
+                    <div class="input-glow-wrapper secure-pulse">
+                        <input type="number" id="gate-otp-input" placeholder="6-Digit Secure Token (0000)">
+                    </div>
+                    <p class="crypto-bypass-text">System bypass simulator token: <b>0000</b></p>
+                </div>
+
+                <button class="matrix-action-btn" onclick="executeSystemAuthentication()">INITIALIZE TERMINAL</button>
+            </div>
+        </div>
+
+        <div id="layer-dashboard" class="hidden-element core-layout-engine">
+            
+            <header class="quantum-core-header">
+                <div class="header-top-junction">
+                    <div class="app-brand-title">ENOCK <span class="gold-badge">QUANTUM</span></div>
+                    <div class="header-action-matrix">
+                        <i class="fa-solid fa-satellite-dish" onclick="alert('Network diagnostics: 100% operational.')"></i>
+                        <i class="fa-solid fa-bolt" onclick="toggleQuantumPowerMode()"></i>
+                        <i class="fa-solid fa-magnifying-glass" onclick="triggerDynamicSearchPanel()"></i>
+                        <i class="fa-solid fa-circle-nodes" id="masterMenuTrigger" onclick="triggerMasterDropdown()"></i>
+                        
+                        <div class="quantum-dropdown" id="masterDropdownMenu">
+                            <div class="q-menu-item" onclick="createNewSecureCluster()">New secure cluster</div>
+                            <div class="menu-divider"></div>
+                            <div class="q-menu-item" onclick="openQuantumSettingsMaster()">Settings Console</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="search-matrix-container hidden-element" id="live-search-bar-node">
+                    <i class="fa-solid fa-terminal"></i>
+                    <input type="text" id="master-search-filter" placeholder="Search parameters, nodes or nodes..." onkeyup="coreFilterEngine()">
+                    <i class="fa-solid fa-xmark close-search-btn" onclick="triggerDynamicSearchPanel()"></i>
+                </div>
+            </header>
+
+            <div class="viewport-central-station">
+
+                <div id="pane-chats" class="viewport-pane active">
+                    <div class="category-filter-strip">
+                        <button class="pill-filter active" onclick="executeCategoryFiltering('all', this)">All Nodes</button>
+                        <button class="pill-filter" onclick="executeCategoryFiltering('unread', this)">Unread</button>
+                        <button class="pill-filter" onclick="executeCategoryFiltering('secure', this)">Encrypted</button>
+                    </div>
+
+                    <div class="pane-scroll-engine">
+                        <div class="secure-vault-row" onclick="alert('Secure Archive Vault Empty')">
+                            <i class="fa-solid fa-vault"></i>
+                            <span class="vault-label">Vault Encrypted Nodes</span>
+                            <span class="vault-counter">7</span>
+                        </div>
+
+                        <div id="chats-dynamic-injector">
+                            </div>
+                    </div>
+
+                    <button class="quantum-fab" onclick="createNewChatSession()">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div id="pane-updates" class="viewport-pane">
+                    <div class="pane-scroll-engine">
+                        <div class="section-title-junction">
+                            <span>Transmissions</span>
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+
+                        <div class="node-list-row" onclick="uploadNewTransmissionNode()">
+                            <div class="avatar-ring-frame">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="node-avatar">
+                                <div class="avatar-add-icon-badge"><i class="fa-solid fa-plus"></i></div>
+                            </div>
+                            <div class="node-text-details">
+                                <span class="node-primary-title">My Transmission</span>
+                                <span class="node-secondary-text">Broadcast state parameters</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-sub-label">Active Feeds</div>
+
+                        <div class="node-list-row" onclick="playFullscreenTransmission('System Core', 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600')">
+                            <div class="avatar-ring-frame">
+                                <div class="neon-pulse-border"></div>
+                                <img src="https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?w=150" class="node-avatar">
+                            </div>
+                            <div class="node-text-details">
+                                <span class="node-primary-title">Quantum Terminal Alpha</span>
+                                <span class="node-secondary-text">Synchronized 4m ago</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dual-fab-stack">
+                        <button class="fab-mini-secondary" onclick="alert('Text broadcast ready')"><i class="fa-solid fa-signature"></i></button>
+                        <button class="quantum-fab" onclick="uploadNewTransmissionNode()"><i class="fa-solid fa-satellite"></i></button>
+                    </div>
+                </div>
+
+                <div id="pane-communities" class="viewport-pane">
+                    <div class="empty-state-space">
+                        <i class="fa-solid fa-network-wired"></i>
+                        <h3>Quantum Mesh Networks</h3>
+                        <p>Establish unified nodes to coordinate enterprise communication vectors instantly.</p>
+                        <button class="quantum-action-pill-btn" onclick="alert('Mesh construction initialized.')">Establish Mesh Network</button>
+                    </div>
+                </div>
+
+                <div id="pane-calls" class="viewport-pane">
+                    <div class="pane-scroll-engine" id="calls-log-target">
+                        </div>
+                    <button class="quantum-fab" onclick="alert('Signal Link Terminal ready.')"><i class="fa-solid fa-phone-volume"></i></button>
+                </div>
+
+            </div>
+
+            <nav class="quantum-bottom-navigation-bar">
+                <div class="nav-matrix-item active" onclick="triggerTabViewportChange('chats', this)">
+                    <div class="icon-indicator-cradle"><i class="fa-solid fa-comment-dots"></i><span class="matrix-badge" id="badge-master-chats">0</span></div>
+                    <span>Chats</span>
+                </div>
+                <div class="nav-matrix-item" onclick="triggerTabViewportChange('updates', this)">
+                    <div class="icon-indicator-cradle"><i class="fa-solid fa-wave-square"></i><span class="pulse-alert-dot"></span></div>
+                    <span>Updates</span>
+                </div>
+                <div class="nav-matrix-item" onclick="triggerTabViewportChange('communities', this)">
+                    <div class="icon-indicator-cradle"><i class="fa-solid fa-circle-nodes"></i></div>
+                    <span>Mesh</span>
+                </div>
+                <div class="nav-matrix-item" onclick="triggerTabViewportChange('calls', this)">
+                    <div class="icon-indicator-cradle"><i class="fa-solid fa-headset"></i></div>
+                    <span>Signals</span>
+                </div>
+            </nav>
+        </div>
+
+        <div id="layer-chatroom" class="hidden-element custom-flex-column chatroom-master-view">
+            <header class="chatroom-header-junction">
+                <i class="fa-solid fa-chevron-left back-arrow-btn" onclick="closeLiveChatroomSession()"></i>
+                <img src="" id="chatroom-node-avatar" class="chatroom-head-avatar">
+                <div class="chatroom-title-block">
+                    <h4 id="chatroom-node-title">Secure Node Connection</h4>
+                    <span id="chatroom-node-status-subtext" class="neon-green-text">Active connection</span>
+                </div>
+                <div class="chatroom-action-row">
+                    <i class="fa-solid fa-video-slash" onclick="alert('Video channel secure initialization')"></i>
+                    <i class="fa-solid fa-phone" onclick="alert('Secure Voice frequency connected')"></i>
+                </div>
+            </header>
+
+            <main class="chatroom-stream-display-hub" id="chatroom-messages-scroll-board">
+                </main>
+
+            <footer class="chatroom-input-dock">
+                <div class="dock-input-capsule">
+                    <i class="fa-regular fa-face-laugh-beam"></i>
+                    <input type="text" id="chatroom-message-field" placeholder="Transmit secure packet..." onkeyup="assessFieldInputState()">
+                    <i class="fa-solid fa-link" onclick="alert('File encryptor array active.')"></i>
+                </div>
+                <button class="dock-send-action-btn" id="chatroom-action-trigger" onclick="dispatchMessagePacket()">
+                    <i class="fa-solid fa-microphone" id="chatroom-action-icon"></i>
+                </button>
+            </footer>
+        </div>
+
+        <div id="layer-settings" class="hidden-element custom-flex-column settings-master-view">
+            <header class="settings-header-junction">
+                <i class="fa-solid fa-arrow-left" onclick="closeQuantumSettingsMaster()"></i>
+                <h3>Settings Console</h3>
+            </header>
+
+            <div class="settings-profile-plate">
+                <div class="profile-avatar-cradle">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <div class="profile-text-block">
+                    <h4>Enock</h4>
+                    <p>⚡ System Administrator</p>
+                </div>
+                <div class="profile-icons-end">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+            </div>
+
+            <div class="settings-options-scrollable">
+                <div class="settings-option-card" onclick="alert('Account module active.')">
+                    <i class="fa-solid fa-key-skeleton"><i class="fa-solid fa-key"></i></i>
+                    <div class="option-text">
+                        <h5>Account</h5>
+                        <p>Security keys, multi-factor, transfer profile</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('Privacy matrix activated.')">
+                    <i class="fa-solid fa-user-lock"></i>
+                    <div class="option-text">
+                        <h5>Privacy</h5>
+                        <p>Block lists, terminal visibility, vanish modes</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('Clusters control console.')">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <div class="option-text">
+                        <h5>Clusters & Profiles</h5>
+                        <p>Organize custom user categorizations</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('Chat engine settings panel.')">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <div class="option-text">
+                        <h5>Interface Layout</h5>
+                        <p>Theme settings, dark stream variables, histories</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('Alert frequencies ready.')">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <div class="option-text">
+                        <h5>Frequencies & Alerts</h5>
+                        <p>Pings, sound design, priority configurations</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('Storage matrix module.')">
+                    <i class="fa-solid fa-hard-drive"></i>
+                    <div class="option-text">
+                        <h5>Data & Storage Matrix</h5>
+                        <p>Automatic network configuration, compression</p>
+                    </div>
+                </div>
+
+                <div class="settings-option-card" onclick="alert('System Language list.')">
+                    <i class="fa-solid fa-language"></i>
+                    <div class="option-text">
+                        <h5>System Core Language</h5>
+                        <p>English (Override terminal language)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="transmission-modal-viewer" class="hidden-element transmission-overlay-player" onclick="closeFullscreenTransmission()">
+            <div class="transmission-timeline-track"><div id="transmission-timeline-fill"></div></div>
+            <div class="transmission-header">
+                <h4 id="transmission-source-name">Terminal Alpha</h4>
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+            <img src="" id="transmission-img-payload">
+        </div>
+
+        <input type="file" id="media-node-picker" class="hidden-element" accept="image/*" onchange="processTransmissionUpload(event)">
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
